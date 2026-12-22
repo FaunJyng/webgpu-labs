@@ -25,7 +25,7 @@
 
 <div class="flex">
 	<nav>
-		<a class="web-name" href="/">WebGPU Labs</a>
+		<a class="web-name" href={resolve('/')}>WebGPU Labs</a>
 		<ul>
 			{#each labs as lab (lab.path)}
 				{@const isCurrent = page.url.pathname === lab.path}
