@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inconsolata:wght@200..900&display=swap');
+
+@import 'tailwindcss';
+
+/* ---------- Scrollbar ---------- */
+:root {
+	--scrollbar-size: 0.5rem;
+	--scrollbar-track: transparent;
+	--scrollbar-thumb: var(--color-zinc-300);
+	--scrollbar-thumb-hover: var(--color-blue-600);
+}
+
+/* 1) Chuẩn mới: Firefox 64+, Chrome/Edge 121+, Safari 18.2+ */
+@supports (scrollbar-color: auto) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+	}
+}
+
+/* 2) Fallback cho Chrome/Edge/Safari/Opera bản cũ chưa hỗ trợ scrollbar-color.
+   Phải nằm trong @supports not (...), vì Chrome 121+ sẽ bỏ qua ::-webkit-scrollbar
+   nếu scrollbar-color / scrollbar-width đã được đặt. */
+@supports not (scrollbar-color: auto) {
+	::-webkit-scrollbar {
+		width: var(--scrollbar-size);
+		height: var(--scrollbar-size);
+	}
+
+	::-webkit-scrollbar-track {
+		background: var(--scrollbar-track);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: var(--scrollbar-thumb);
+		border-radius: 9999px;
+		/* viền trong suốt + background-clip tạo khoảng hở quanh thumb */
+		border: 2px solid transparent;
+		background-clip: padding-box;
+		transition: background-color 150ms ease-out;
+	}
+
+	::-webkit-scrollbar-thumb:hover,
+	::-webkit-scrollbar-thumb:active {
+		background-color: var(--scrollbar-thumb-hover);
+	}
+
+	/* Ô vuông ở góc khi có cả hai thanh cuộn */
+	::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+
+	--inconsolata: 'Inconsolata', monospace;
+}
+
+html {
+	font-size: 11px;
+}
