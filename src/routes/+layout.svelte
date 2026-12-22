@@ -28,7 +28,17 @@
 		<a class="web-name" href={resolve('/')}>WebGPU Labs</a>
 		<ul>
 			{#each labs as lab (lab.path)}
-				{@const isCurrent = page.url.pathname === lab.path}
+				<!-- {@const isCurrent = page.url.pathname === lab.path} -->
+				<!-- 
+					page.url.pathname === lab.path thành page.route.id === lab.path: 
+					trên bản deploy, pathname là /webgpu-labs/clear-screen trong khi 
+					lab.path là /clear-screen, nên so sánh luôn sai và mục đang chọn 
+					không bao giờ được tô xanh. page.route.id là id route 
+					(/clear-screen), không chứa base và không phụ thuộc cấu hình 
+					trailingSlash. Nó cũng cùng kiểu RouteId với lab.path, nên so 
+					sánh được type-check luôn.
+				-->
+				{@const isCurrent = page.route.id === lab.path}
 				<li class={['lab', isCurrent && 'current']}>
 					<a
 						class="lab-link"
