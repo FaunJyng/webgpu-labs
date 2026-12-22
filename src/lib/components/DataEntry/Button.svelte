@@ -1,9 +1,10 @@
 <script module lang="ts">
 	import type { StrictChildren } from '$lib/types/StrictChildren';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	export type ButtonProps = StrictChildren &
 		HTMLButtonAttributes & {
+			href?: string;
 			theme?: 'primary' | 'accent' | 'outlined' | 'ghost' | 'dashed';
 			compactness?: 'compact' | 'normal';
 			activeness?: 'active' | 'disabled';
@@ -18,20 +19,31 @@
 		theme = 'outlined',
 		compactness = 'compact',
 		activeness = 'active',
+		href,
 		...forwardProps
 	}: ButtonProps = $props();
 
 	const isDisabled = $derived(activeness === 'disabled');
 </script>
 
-<button
-	{...forwardProps}
-	{type}
-	disabled={isDisabled}
-	class={['wrapper', theme, compactness, activeness, className]}
->
-	{@render children()}
-</button>
+{#if href}
+	<a
+		{...forwardProps as HTMLAnchorAttributes}
+		href={isDisabled ? undefined : href}
+		class={['wrapper', theme, compactness, activeness, className]}
+	>
+		{@render children()}
+	</a>
+{:else}
+	<button
+		{...forwardProps}
+		{type}
+		disabled={isDisabled}
+		class={['wrapper', theme, compactness, activeness, className]}
+	>
+		{@render children()}
+	</button>
+{/if}
 
 <style>
 	@reference "tailwindcss";
