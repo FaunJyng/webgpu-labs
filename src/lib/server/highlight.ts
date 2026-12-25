@@ -17,6 +17,14 @@ export const highlight = async (code: string, lang: 'javascript' | 'typescript' 
 		themes: { light: 'github-light', dark: 'github-dark' },
 		transformers: [
 			{
+				pre(node) {
+					if (typeof node.properties.style === 'string') {
+						node.properties.style = node.properties.style.replace(
+							/(^|;)\s*background-color\s*:[^;]+/g,
+							'$1background-color:transparent',
+						);
+					}
+				},
 				line(node, n) {
 					node.properties['data-line'] = n;
 				},
