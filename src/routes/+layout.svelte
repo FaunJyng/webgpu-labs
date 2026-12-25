@@ -23,7 +23,7 @@
 	let { children } = $props();
 </script>
 
-<div class="flex">
+<div class="flex h-screen overflow-hidden">
 	<nav>
 		<a class="web-name" href={resolve('/')}>WebGPU Labs</a>
 		<ul>
@@ -61,11 +61,11 @@
 	@reference "tailwindcss";
 
 	nav {
-		@apply h-screen w-80 shrink-0 py-3 pr-6 pl-2;
+		@apply sticky top-0 h-screen w-80 shrink-0 overflow-y-auto py-3 pr-6 pl-2;
 	}
 
 	main {
-		@apply min-w-0 flex-1 overflow-x-auto pt-3 pl-2;
+		@apply h-full min-h-0 min-w-0 flex-1 overflow-auto pt-3 pl-2;
 	}
 
 	ul {
@@ -81,7 +81,7 @@
 	}
 
 	.lab-link {
-		@apply block h-full w-full py-1 pr-2 pl-4;
+		@apply block h-full w-full py-px pr-2 pl-4;
 	}
 
 	.web-name {
