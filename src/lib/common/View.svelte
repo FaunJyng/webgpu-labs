@@ -4,6 +4,7 @@
 	export type ViewProps = {
 		controls?: Snippet;
 		note?: Snippet;
+		code?: Snippet;
 		canvas?: HTMLCanvasElement;
 	};
 </script>
@@ -11,7 +12,7 @@
 <script lang="ts">
 	import Tabs from '$lib/components/DataEntry/Tabs.svelte';
 
-	let { canvas = $bindable(), controls, note }: ViewProps = $props();
+	let { canvas = $bindable(), controls, note, code }: ViewProps = $props();
 
 	let selectedView: string = $state('preview');
 </script>
@@ -23,6 +24,7 @@
 			tabs={[
 				{ label: 'Preview', value: 'preview' },
 				{ label: 'Note', value: 'note' },
+				{ label: 'Code', value: 'code' },
 			]}
 			class="mb-2"
 		/>
@@ -47,6 +49,15 @@
 				{@render note()}
 			{:else}
 				<span><i>No note available</i></span>
+			{/if}
+		</div>
+
+		<!-- Tab Code -->
+		<div class="code-view" class:hidden={selectedView !== 'code'}>
+			{#if code}
+				{@render code()}
+			{:else}
+				<span><i>No code available</i></span>
 			{/if}
 		</div>
 	</div>
@@ -80,6 +91,14 @@
 	}
 
 	.note-view.hidden {
+		display: none;
+	}
+
+	.code-view {
+		@apply h-full w-full overflow-y-auto p-4;
+	}
+
+	.code-view.hidden {
 		display: none;
 	}
 
