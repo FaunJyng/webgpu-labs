@@ -1,16 +1,30 @@
 <script module>
-	export type WebGPULab = { path: RouteId; title: string; description: string };
+	export type WebGPULab = { path: RouteId; title: string };
 
 	export const labs: WebGPULab[] = [
 		{
 			path: '/clear-screen',
 			title: 'Clear Screen',
-			description: 'Khởi tạo thiết bị WebGPU và xoá canvas bằng một màu.',
 		},
 		{
 			path: '/simple-triangle',
 			title: 'Simple Triangle',
-			description: 'Vẽ tam giác đầu tiên bằng vertex shader và fragment shader.',
+		},
+		{
+			path: '/rgb-triangle',
+			title: 'RGB Triangle',
+		},
+		{
+			path: '/rectangle',
+			title: 'Rectangle',
+		},
+		{
+			path: '/triangle-transformation',
+			title: 'Triangle Transformation',
+		},
+		{
+			path: '/rotating-cube',
+			title: 'Rotating Cube',
 		},
 	];
 </script>
