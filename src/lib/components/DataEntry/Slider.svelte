@@ -315,8 +315,8 @@
 
 	/* Lớp ngoài cùng: chỉ để hiện cursor khi disabled */
 	.wrapper {
-		--slider-radius: 1.618rem;
-		--slider-padding: 1rem;
+		--slider-radius: 0.3rem;
+		--slider-padding: 0.6rem;
 
 		@apply relative flex h-fit w-fit;
 	}
@@ -327,8 +327,8 @@
 
 	.slider {
 		/* "length" = kích thước dọc theo trục slider, "thickness" = kích thước vuông góc */
-		--slider-length: 16.18rem;
-		--slider-thickness: 1.618rem;
+		--slider-length: 16rem;
+		--slider-thickness: 1.5rem;
 
 		@apply relative overflow-hidden bg-zinc-200 text-sm text-zinc-700;
 		border-radius: var(--slider-radius);
