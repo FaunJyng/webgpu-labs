@@ -1,7 +1,5 @@
 <script lang="ts">
 	import A from '$lib/common/A.svelte';
-	import Slider from '$lib/components/DataEntry/Slider.svelte';
-	import Icon from '@iconify/svelte';
 </script>
 
 <div class="wrapper">
@@ -21,10 +19,6 @@
 			<A href="https://gpuweb.github.io/gpuweb">WebGPU reference</A>
 		</li>
 	</ul>
-
-	<Slider label="Rộng" unit="px" numberType="integer" min={0} max={100} shiftStep={5} />
-	<Slider label="Value" unit="m" min={0} max={1} shiftStep={0.1} />
-	<!-- float là mặc định -->
 
 	<p class="note"><i>Browser is required support WebGPU to run the labs.</i></p>
 </div>
