@@ -2,6 +2,7 @@
 	import View from '$lib/common/View.svelte';
 	import { clamp } from '$lib/utils/math';
 	import { onMount } from 'svelte';
+	import shaderCode from './shader.wgsl?raw';
 
 	let canvas: HTMLCanvasElement;
 	let device: GPUDevice | null = null;
@@ -9,12 +10,13 @@
 	let frame = 0;
 
 	const init = async (): Promise<boolean> => {
-		if (!('gpu' in navigator)) {
+		const gpu: GPU = navigator.gpu;
+		if (!gpu) {
 			console.error("User agent doesn't support WebGPU.");
 			return false;
 		}
 
-		const adapter = await navigator.gpu.requestAdapter();
+		const adapter: GPUAdapter | null = await gpu.requestAdapter();
 		if (!adapter) {
 			console.error('No WebGPU adapters found.');
 			return false;
@@ -54,18 +56,7 @@
 		context.configure({ device, format });
 
 		const shaders = device.createShaderModule({
-			code: /* wgsl */ `
-				@vertex
-				fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
-					var pos = array(vec2f(0, 0.5), vec2f(-0.5, -0.5), vec2f(0.5, -0.5));
-					return vec4f(pos[i], 0, 1);
-				}
-
-				@fragment
-				fn fs() -> @location(0) vec4f {
-					return vec4f(1, 0.2, 0.3, 1);
-				}
-			`,
+			code: shaderCode,
 		});
 
 		const renderPipeline = device.createRenderPipeline({
@@ -76,8 +67,11 @@
 		});
 
 		const render = () => {
-			// Khớp độ phân giải canvas với kích thước hiển thị
 			const max = device.limits.maxTextureDimension2D;
+			// devicePixelRatio = Pixel vật lý / Pixel CSS
+			// Nếu devicePixelRatio = 2 thì tức là 1 x 1 CSS pixel tương đương với 2 x 2 = 4 pixel vật lý
+			// devicePixelRatio * cssPixel -> Ra số pixel vật lý (device pixel) mà canvas đang chiếm trên màn hình.
+			// Gán nó vào width/height thì mỗi pixel GPU vẽ ra khớp với đúng một pixel màn hình, nên hình nét nhất.
 			const width = clamp(Math.round(canvas.clientWidth * devicePixelRatio), 1, max);
 			const height = clamp(Math.round(canvas.clientHeight * devicePixelRatio), 1, max);
 			if (canvas.width !== width || canvas.height !== height) {

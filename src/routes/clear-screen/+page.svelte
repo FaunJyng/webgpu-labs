@@ -9,19 +9,19 @@
 	// let frame = 0;
 
 	const init = async (): Promise<boolean> => {
-		let gpu: GPU | null = navigator.gpu;
+		const gpu: GPU = navigator.gpu;
 		if (!gpu) {
 			console.error("User agent doesn't support WebGPU.");
 			return false;
 		}
 
-		const adapter = await gpu.requestAdapter();
+		const adapter: GPUAdapter | null = await gpu.requestAdapter();
 		if (!adapter) {
 			console.error('No WebGPU adapters found.');
 			return false;
 		}
 
-		const d = await adapter.requestDevice();
+		const d: GPUDevice = await adapter.requestDevice();
 
 		// Component đã bị hủy trong lúc chờ -> bỏ device vừa tạo
 		if (disposed) {

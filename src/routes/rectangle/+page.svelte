@@ -9,12 +9,13 @@
 	let frame = 0;
 
 	const init = async (): Promise<boolean> => {
-		if (!('gpu' in navigator)) {
+		const gpu: GPU = navigator.gpu;
+		if (!gpu) {
 			console.error("User agent doesn't support WebGPU.");
 			return false;
 		}
 
-		const adapter = await navigator.gpu.requestAdapter();
+		const adapter: GPUAdapter | null = await gpu.requestAdapter();
 		if (!adapter) {
 			console.error('No WebGPU adapters found.');
 			return false;
