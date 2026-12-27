@@ -2,9 +2,9 @@
 	import View from '$lib/common/View.svelte';
 	import Slider from '$lib/components/DataEntry/Slider.svelte';
 	import FloatSection from '$lib/components/FloatPanel/FloatSection.svelte';
-	import { clamp, deg2rad } from '$lib/utils/math';
+	import { clamp } from '$lib/utils/math';
 	import { onMount } from 'svelte';
-	import { mat4 } from 'wgpu-matrix';
+	import { mat4, utils } from 'wgpu-matrix';
 
 	let canvas = $state.raw<HTMLCanvasElement>();
 	let device: GPUDevice | null = null;
@@ -121,9 +121,9 @@
 			// 1: Biến đổi chính tam giác (Model)
 			mat4.identity(modelMatrix);
 			mat4.translate(modelMatrix, [translatedX, translatedY, 0], modelMatrix);
-			mat4.rotateX(modelMatrix, deg2rad(rotationX), modelMatrix);
-			mat4.rotateY(modelMatrix, deg2rad(rotationY), modelMatrix);
-			mat4.rotateZ(modelMatrix, deg2rad(rotationZ), modelMatrix);
+			mat4.rotateX(modelMatrix, utils.degToRad(rotationX), modelMatrix);
+			mat4.rotateY(modelMatrix, utils.degToRad(rotationY), modelMatrix);
+			mat4.rotateZ(modelMatrix, utils.degToRad(rotationZ), modelMatrix);
 			mat4.scale(modelMatrix, [scaleX, scaleY, 1], modelMatrix);
 
 			// 2: Khung chiếu trực giao (Projection)

@@ -67,22 +67,3 @@ export const countDecimals = (n: number) => {
 
 	// Math.max(0, ...) đảm bảo kết quả không âm.
 };
-
-/// ------------ Góc ------------------
-
-const DEG_PER_RAD = 180 / Math.PI;
-const RAD_PER_DEG = Math.PI / 180;
-
-export const PI = Math.PI;
-
-/** (Mô tả) ~ Đổi từ radian sang độ */
-export function rad2deg(radians: number): number {
-	return radians * DEG_PER_RAD;
-}
-
-/** (Mô tả) ~ Đổi độ sang radian */
-export function deg2rad(degrees: number): number {
-	return degrees * RAD_PER_DEG;
-}
-
-/// -------------------------------------
