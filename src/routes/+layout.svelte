@@ -26,6 +26,14 @@
 			path: '/rotating-cube',
 			title: 'Rotating Cube',
 		},
+		{
+			path: '/many-cubes',
+			title: 'Many Cubes',
+		},
+		{
+			path: '/many-cubes-instancing',
+			title: 'Many Cubes (Instancing)',
+		},
 	];
 </script>
 

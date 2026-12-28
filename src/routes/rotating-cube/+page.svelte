@@ -93,18 +93,19 @@
 
 	// ========== KHỞI TẠO DEVICE ==========
 	const init = async () => {
-		if (!('gpu' in navigator)) {
+		let gpu: GPU | null = navigator.gpu;
+		if (!gpu) {
 			console.error("User agent doesn't support WebGPU.");
 			return;
 		}
 
-		const adapter = await navigator.gpu.requestAdapter();
+		const adapter: GPUAdapter | null = await gpu.requestAdapter();
 		if (!adapter) {
 			console.error('No WebGPU adapters found.');
 			return;
 		}
 
-		const d = await adapter.requestDevice();
+		const d: GPUDevice = await adapter.requestDevice();
 		if (disposed) {
 			d.destroy();
 			return;
@@ -267,7 +268,7 @@
 				colorAttachments: [
 					{
 						view: context.getCurrentTexture().createView(),
-						clearValue: [0.314, 0.32, 0.4, 1],
+						clearValue: [0.2, 0.4, 0.9, 1],
 						loadOp: 'clear',
 						storeOp: 'store',
 					},
