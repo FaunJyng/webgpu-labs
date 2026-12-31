@@ -34,6 +34,14 @@
 			path: '/many-cubes-instancing',
 			title: 'Many Cubes (Instancing)',
 		},
+		{
+			path: '/simple-circle',
+			title: 'Simple Circle',
+		},
+		{
+			path: '/many-circles-instancing',
+			title: 'Many Circles (Instancing)',
+		},
 	];
 </script>
 
