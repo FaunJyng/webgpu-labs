@@ -76,7 +76,7 @@
 
 				@fragment
 				fn fs() -> @location(0) vec4f {
-					return vec4f(1, 0.2, 0.2, 1);
+					return vec4f(1, 1, 0.3, 1);
 				}
 			`,
 		});

@@ -1,6 +1,6 @@
 <script lang="ts">
-	/** Ý TƯỞNG: Ý tưởng là gom 100 ma trận vào một storage buffer, rồi để shader tự lấy ma trận theo số
-thứ tự khối. */
+	/** Ý TƯỞNG: Ý tưởng là gom 100 ma trận vào một storage buffer,
+	 * rồi để shader tự lấy ma trận theo số thứ tự khối. */
 	import View from '$lib/common/View.svelte';
 	import Slider from '$lib/components/DataEntry/Slider.svelte';
 	import FloatSection from '$lib/components/FloatPanel/FloatSection.svelte';
@@ -8,6 +8,7 @@ thứ tự khối. */
 	import { onMount } from 'svelte';
 	import { mat4, utils } from 'wgpu-matrix';
 
+	//
 	// ╭───────╮
 	// │ STATE │
 	// ╰───────╯
@@ -167,8 +168,8 @@ thứ tự khối. */
 						   Step mode = 'instance' <-> Dịch/Đọc theo từng instance
 						   Cho `draw(3,3)` <-> Đọc từng đủ 3 vertex xong thì quay sang đọc instance tiếp theo, đủ 3 instance thì dừng
 						   Hiểu đơn giản là:
-						   stepMode = 'vertex'   -> Áp stride mỗi vertex (từ 0 -> 2), dữ liệu vòng lại khi sang instance mới
-						   stepMode = 'instance' -> Áp stride mỗi instance (từ 0 -> 2), dừng khi dịch đủ 3 instance cùng 3 vertex của instance thứ 3
+								stepMode = 'vertex'   -> Áp stride mỗi vertex (từ 0 -> 2), dữ liệu vòng lại khi sang instance mới
+								stepMode = 'instance' -> Áp stride mỗi instance (từ 0 -> 2), dừng khi dịch đủ 3 instance cùng 3 vertex của instance thứ 3
 						*/
 						arrayStride: 6 * 4,
 						attributes: [
@@ -244,7 +245,6 @@ thứ tự khối. */
 		// │ VÒNG LẶP VẼ │
 		// ╰─────────────╯
 		let depthTexture: GPUTexture | undefined;
-		const mvp = mat4.identity();
 		const render = (time: number) => {
 			// Resize
 			const max = device.limits.maxTextureDimension2D;
@@ -272,7 +272,7 @@ thứ tự khối. */
 
 			// Cập nhật ma trận mv của từng khối trong matrices, thông qua vùng nhìn matrix của nó
 			for (const { x, y, speed, matrix } of objects) {
-				const angle = (time / 1000) * speed;
+				const angle /*(rad)*/ = (time / 1000) /*(secs)*/ * speed; /*(rad/sec)*/
 				mat4.translation([x, y, -20], model);
 				mat4.rotateX(model, angle, model);
 				mat4.rotateY(model, angle, model);
@@ -345,10 +345,15 @@ thứ tự khối. */
 	});
 </script>
 
+<!--
+╭────╮
+│ UI │
+╰────╯
+-->
 <View bind:canvas>
 	{#snippet controls()}
 		<FloatSection title="Scale">
-			<Slider label="Uniform scale" min={0} bind:value={scaleFactor}></Slider>
+			<Slider label="Uniform scale" min={0} bind:value={scaleFactor} />
 		</FloatSection>
 	{/snippet}
 </View>
